@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>To-Do List</title>
+  <meta name="description" content="Add/delete, mark complete, drag-and-drop reorder, and persistence via localStorage." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app" role="application" aria-label="To-Do List App">
+    <header>
+      <h1 class="title">
+        <span class="logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 12.5l4 4 12-12" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        To-Do List 
+      </h1>
+
+      <div class="controls" aria-label="Add a new task">
+        <label class="field" for="taskInput">
+          <input id="taskInput" type="text" placeholder="Add a task…" autocomplete="off" aria-label="Task name" />
+          <kbd class="kbd">Enter ↵</kbd>
+        </label>
+        <button id="addBtn" class="btn" title="Add task" aria-label="Add task">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          Add
+        </button>
+      </div>
+    </header>
+
+    
+    <div class="meta">
+      <div id="count">0 tasks</div>
+      <div>
+        <button id="clearDone" class="btn secondary" title="Remove completed tasks">Clear completed Tasks</button>
+        <button id="clearAll" class="btn danger" title="Remove all tasks">Clear all</button>
+      </div>
+    </div>
+
+    <section class="list" aria-live="polite">
+      <ul id="taskList"></ul>
+      <div id="emptyState" class="empty">No tasks yet — add one above ✨</div>
+    </section>
+
+    <footer>
+      <small>Drag the dots <strong>beside each task</strong> to reorder. All changes save automatically.</small>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
